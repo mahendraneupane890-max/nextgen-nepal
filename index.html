@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Nepal | Advanced Logistics Platform</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #020617;
+            --primary-light: #0f172a;
+            --accent: #10b981;
+            --accent-dark: #059669;
+            --button: #fbbf24;
+            --button-dark: #f59e0b;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass: rgba(15, 23, 42, 0.8);
+            --border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            scroll-behavior: smooth; 
+        }
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background: var(--primary);
+            background-image: linear-gradient(135deg, rgba(2, 6, 23, 0.65), rgba(2, 6, 23, 0.72)), 
+                              url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            color: var(--text-main); 
+            transition: var(--transition);
+            min-height: 100vh;
+        }
+
+        /* LIGHT MODE - VISIBLE BACKGROUND + BLACK TEXT */
+        body.light-mode { 
+            --primary: #f0f4f9;
+            --primary-light: #e8f1f7;
+            --text-main: #000000;
+            --text-dim: #000000;
+            --glass: rgba(240, 244, 249, 0.85);
+            --border: rgba(251, 191, 36, 0.25);
+            --accent: #10b981;
+            --accent-dark: #059669;
+            --button: #fbbf24;
+            --button-dark: #f59e0b;
+            background-image: linear-gradient(135deg, rgba(240, 244, 249, 0.45), rgba(232, 241, 247, 0.55)),
+                              url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 0 2rem; 
+        }
+
+        ::-webkit-scrollbar { 
+            width: 10px; 
+        }
+        ::-webkit-scrollbar-track { 
+            background: var(--glass); 
+        }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--button); 
+            border-radius: 5px; 
+        }
+        ::-webkit-scrollbar-thumb:hover { 
+            background: var(--button-dark); 
+        }
+
+        /* HEADER */
+        header { 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            padding: 1.2rem 0; 
+            background: var(--glass); 
+            border-bottom: 1px solid var(--border); 
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-flex { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            text-decoration: none; 
+            color: white; 
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        body.light-mode .logo { 
+            color: #000000; 
+        }
+
+        .logo:hover { 
+            color: var(--button); 
+        }
+
+        .logo span { 
+            color: var(--button); 
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        body.light-mode .nav-menu a {
+            color: #000000;
+        }
+
+        .nav-menu a:hover { 
+            color: var(--button); 
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--button);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after { 
+            width: 100%; 
+        }
+
+        .theme-toggle {
+            background: var(--button);
+            color: #000000;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--button-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.3);
+        }
+
+        .live-status { 
+            text-align: right; 
+            font-family: 'Courier New', monospace; 
+            font-size: 0.75rem; 
+            color: var(--button);
+            padding: 0.5rem 1rem;
+            background: rgba(251, 191, 36, 0.1);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            min-width: 120px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--button);
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* HERO SECTION */
+        .hero { 
+            height: 70vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(251, 191, 36, 0.1), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.05), transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero h1 { 
+            font-size: clamp(2.5rem, 7vw, 4.5rem); 
+            font-weight: 800; 
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--text-main), var(--button));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero p { 
+            color: var(--text-dim); 
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        body.light-mode .hero p {
+            color: #000000;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* SEARCH SECTION */
+        .search-section {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: -3rem auto 3rem;
+            max-width: 900px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .search-label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        body.light-mode .search-label {
+            color: #000000;
+        }
+
+        /* FORM ELEMENTS */
+        input, select, textarea { 
+            width: 100%; 
+            padding: 0.8rem; 
+            border-radius: 10px; 
+            border: 1px solid var(--border); 
+            background: var(--primary-light); 
+            color: var(--text-main); 
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        body.light-mode input,
+        body.light-mode select,
+        body.light-mode textarea {
+            background: rgba(255, 255, 255, 0.9);
+            color: #000000;
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+
+        input:focus, select:focus, textarea:focus { 
+            border-color: var(--button); 
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+        }
+
+        textarea { 
+            min-height: 80px; 
+            resize: vertical;
+        }
+
+        /* STATS SECTION */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+        }
+
+        .stat-card:hover {
+            background: rgba(251, 191, 36, 0.05);
+            border-color: var(--button);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(251, 191, 36, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--button);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        body.light-mode .stat-label {
+            color: #000000;
+        }
+
+        /* FEATURES SECTION */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 5rem 0;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+        }
+
+        .feature-card:hover {
+            background: rgba(251, 191, 36, 0.05);
+            border-color: var(--button);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(16, 185, 129, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin: 0 auto 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        body.light-mode .feature-card h3 {
+            color: #000000;
+        }
+
+        .feature-card p {
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        body.light-mode .feature-card p {
+            color: #000000;
+        }
+
+        /* SECTION HEADER */
+        .section-header { 
+            text-align: center; 
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-main), var(--button));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        body.light-mode .section-header h2 {
+            background: linear-gradient(135deg, #000000, var(--button));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            color: var(--text-dim);
+        }
+
+        body.light-mode .section-header p {
+            color: #000000;
+        }
+
+        /* GRID & CARDS */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+            gap: 2rem; 
+            margin-bottom: 5rem;
+        }
+
+        .route-card { 
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(20px);
+        }
+
+        .route-card:hover { 
+            background: rgba(251, 191, 36, 0.05);
+            border-color: var(--button);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.15);
+        }
+
+        .route-card h3 { 
+            color: #000000; 
+            font-size: 1.3rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .price-row { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border); 
+            padding-bottom: 0.8rem;
+        }
+
+        .price-label { 
+            color: #000000; 
+        }
+
+        body.light-mode .price-label {
+            color: #000000;
+        }
+
+        .price-value { 
+            font-weight: 700; 
+            color: var(--button); 
+            font-size: 1.1rem; 
+        }
+
+        /* BUTTONS */
+        .btn { 
+            display: inline-block; 
+            padding: 1rem 1.5rem; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            text-decoration: none; 
+            cursor: pointer; 
+            border: none; 
+            transition: var(--transition); 
+            text-align: center;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .btn:hover::before { 
+            left: 100%; 
+        }
+
+        .btn-primary { 
+            background: var(--button); 
+            color: #000000;
+            width: 100%;
+            margin-top: 1rem;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background: var(--button-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--button);
+            color: var(--button);
+            width: auto;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(251, 191, 36, 0.1);
+            box-shadow: 0 5px 15px rgba(251, 191, 36, 0.2);
+        }
+
+        .btn-sm {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* BOOKING SECTION */
+        .booking-wizard {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 4rem 0;
+            backdrop-filter: blur(20px);
+        }
+
+        .booking-wizard h2 {
+            color: var(--text-main);
+        }
+
+        body.light-mode .booking-wizard h2 {
+            color: #000000;
+        }
+
+        /* FEEDBACK SECTION */
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feedback-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+        }
+
+        .feedback-card:hover {
+            background: rgba(251, 191, 36, 0.05);
+            border-color: var(--button);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.1);
+        }
+
+        .feedback-stars {
+            color: var(--button);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .feedback-text {
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        body.light-mode .feedback-text {
+            color: #000000;
+        }
+
+        .feedback-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--button);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-weight: 800;
+        }
+
+        .author-info h4 {
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        body.light-mode .author-info h4 {
+            color: #000000;
+        }
+
+        .author-info p {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        body.light-mode .author-info p {
+            color: #000000;
+        }
+
+        /* FOOTER */
+        footer { 
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+            background: var(--glass);
+            margin-top: 5rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--button);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        body.light-mode .footer-section a {
+            color: #000000;
+        }
+
+        .footer-section a:hover {
+            color: var(--button);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-dim);
+        }
+
+        body.light-mode .footer-bottom {
+            color: #000000;
+        }
+
+        /* FLOATING BUTTONS */
+        .float-box { 
+            position: fixed; 
+            bottom: 30px; 
+            right: 30px; 
+            z-index: 2000; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px;
+        }
+
+        .circle-btn { 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            font-size: 24px; 
+            text-decoration: none; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .circle-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 15px 40px rgba(251, 191, 36, 0.3);
+        }
+
+        /* TOAST NOTIFICATIONS */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            max-width: 400px;
+            z-index: 4000;
+            display: none;
+            animation: slideInUp 0.3s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .toast.active { 
+            display: block; 
+        }
+
+        .toast.success { 
+            border-left: 4px solid var(--success); 
+        }
+
+        .toast.error { 
+            border-left: 4px solid var(--danger); 
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-menu { 
+                display: none; 
+            }
+            
+            .hero { 
+                height: 60vh; 
+                margin-top: 60px; 
+            }
+            
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid { 
+                grid-template-columns: 1fr; 
+            }
+            
+            .float-box { 
+                bottom: 20px; 
+                right: 20px; 
+            }
+
+            .booking-wizard {
+                padding: 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .live-status {
+                font-size: 0.7rem;
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-flex">
+            <a href="#home" class="logo">
+                <i class="fas fa-truck"></i> NextGen <span>Nepal</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#routes">Routes</a></li>
+                <li><a href="#booking">Booking</a></li>
+                <li><a href="#feedback">Feedback</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i> <span id="themeLabel">Light</span>
+                </button>
+                <div class="live-status">
+                    <span class="status-indicator"></span><span id="txtDate"></span><br>
+                    <span id="txtTime"></span><br>
+                    <span style="font-size: 0.65rem;">ONLINE</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div style="text-align: center; max-width: 900px; z-index: 2; position: relative;">
+            <h1>Premium Logistics Across Nepal</h1>
+            <p>Fast, Reliable & Affordable Transport Solutions for Your Every Need</p>
+            <div class="hero-buttons">
+                <a href="#booking" class="btn btn-primary">Book Now</a>
+                <button class="btn btn-secondary" onclick="scrollToSection('routes')">
+                    <i class="fas fa-map"></i> View Routes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK SEARCH -->
+    <div class="container">
+        <div class="search-section">
+            <div class="search-grid">
+                <div>
+                    <label class="search-label">From</label>
+                    <select id="searchFrom" onchange="updateDestinations('searchTo', this.value)">
+                        <option value="">Select Location</option>
+                        <option value="Surkhet">Surkhet</option>
+                        <option value="Nepalgunj">Nepalgunj</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="search-label">To</label>
+                    <select id="searchTo">
+                        <option value="">Select Destination</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="search-label">Date</label>
+                    <input type="date" id="searchDate">
+                </div>
+                <div style="display: flex; align-items: flex-end;">
+                    <button class="btn btn-primary" onclick="searchRides()" style="margin: 0; width: auto; padding: 0.8rem 1.5rem;">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS SECTION -->
+    <div class="container">
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-number">2500+</div>
+                <div class="stat-label">Successful Trips</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-map-marker"></i></div>
+                <div class="stat-number">77</div>
+                <div class="stat-label">Districts Covered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Customer Satisfaction</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-headset"></i></div>
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Customer Support</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Choose NextGen Nepal?</h2>
+            <p>Industry-leading features for your journey</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                <h3>Real-Time Tracking</h3>
+                <p>Track your shipment in real-time with live GPS updates and notifications.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                <h3>Secure & Safe</h3>
+                <p>Your cargo is protected with comprehensive insurance and security measures.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-credit-card"></i></div>
+                <h3>Flexible Payment</h3>
+                <p>Multiple payment options including cash, cards, and digital wallets.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-phone"></i></div>
+                <h3>24/7 Support</h3>
+                <p>Round-the-clock customer support via phone, WhatsApp, and email.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROUTES SECTION -->
+    <div class="container" id="routes">
+        <div class="section-header">
+            <h2>Popular Routes & Fares</h2>
+            <p>Real-time pricing from our main hubs - Based on Distance</p>
+        </div>
+        <div class="grid" id="routesGrid"></div>
+    </div>
+
+    <!-- BOOKING SECTION -->
+    <div class="container" id="booking">
+        <div class="booking-wizard">
+            <h2 style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-calendar-check"></i> Quick Booking
+            </h2>
+
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label style="color: var(--text-main); font-weight: 600; margin-bottom: 0.5rem; display: block;">From <span style="color: var(--danger);">*</span></label>
+                        <select id="bookingFrom" onchange="updateDestinations('bookingTo', this.value)">
+                            <option value="">Select Pickup</option>
+                            <option value="Surkhet">Surkhet</option>
+                            <option value="Nepalgunj">Nepalgunj</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="color: var(--text-main); font-weight: 600; margin-bottom: 0.5rem; display: block;">To <span style="color: var(--danger);">*</span></label>
+                        <select id="bookingTo">
+                            <option value="">Select Destination</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label style="color: var(--text-main); font-weight: 600; margin-bottom: 0.5rem; display: block;">Date <span style="color: var(--danger);">*</span></label>
+                        <input type="date" id="bookingDate">
+                    </div>
+                    <div>
+                        <label style="color: var(--text-main); font-weight: 600; margin-bottom: 0.5rem; display: block;">Service Type</label>
+                        <select id="bookingService" onchange="updatePrice()">
+                            <option value="Whole Vehicle">Whole Vehicle</option>
+                            <option value="Single Seat">Single Seat</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="color: var(--text-main); font-weight: 600; margin-bottom: 0.5rem; display: block;">Full Name <span style="color: var(--danger);">*</span></label>
+                    <input type="text" id="bookingName" placeholder="Your Full Name">
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="color: var(--text-main); font-weight: 600; margin-bottom: 0.5rem; display: block;">WhatsApp Number <span style="color: var(--danger);">*</span></label>
+                    <input type="tel" id="bookingPhone" placeholder="9765369796">
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="color: var(--text-main); font-weight: 600; margin-bottom: 0.5rem; display: block;">Email</label>
+                    <input type="email" id="bookingEmail" placeholder="your@email.com">
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="color: var(--text-main); font-weight: 600; margin-bottom: 0.5rem; display: block;">Number of Passengers</label>
+                    <input type="number" id="bookingPassengers" min="1" value="1" onchange="updatePrice()">
+                </div>
+
+                <div style="margin-bottom: 1.5rem; padding: 1.5rem; background: rgba(251, 191, 36, 0.1); border-radius: 12px; border-left: 4px solid var(--button);">
+                    <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">Price Estimate (Per Person)</h4>
+                    <div style="color: var(--text-main); font-weight: 600;">
+                        <p>Unit Price: <span style="color: var(--button);" id="priceBase">₨0</span></p>
+                        <p>Discount (3+ people): <span style="color: var(--button);" id="priceDiscount">₨0</span></p>
+                        <p style="font-size: 1.2rem; border-top: 1px solid var(--border); padding-top: 0.8rem; margin-top: 0.8rem;">Total: <span style="color: var(--button);">₨<span id="priceTotal">0</span></span></p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="color: var(--text-main); font-weight: 600; margin-bottom: 0.5rem; display: block;">Notes</label>
+                    <textarea id="bookingNotes" placeholder="Any special requests..."></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="sendToWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Send to WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEEDBACK SECTION -->
+    <div class="container" id="feedback">
+        <div class="section-header">
+            <h2>Customer Feedback & Reviews</h2>
+            <p>What Our Happy Customers Say About Us</p>
+        </div>
+        <div class="feedback-grid">
+            <div class="feedback-card">
+                <div class="feedback-stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback-text">"Outstanding service! The driver was professional and the vehicle was immaculate. Highly recommended for all logistics needs!"</p>
+                <div class="feedback-author">
+                    <div class="author-avatar">RK</div>
+                    <div class="author-info">
+                        <h4>Rajesh Kumar</h4>
+                        <p>Business Owner</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-card">
+                <div class="feedback-stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback-text">"Super fast booking process and reliable delivery. They transported my cargo safely and delivered on time. Best service!"</p>
+                <div class="feedback-author">
+                    <div class="author-avatar">SM</div>
+                    <div class="author-info">
+                        <h4>Sunita Magar</h4>
+                        <p>Entrepreneur</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-card">
+                <div class="feedback-stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback-text">"Best logistics service in Nepal! Great communication, competitive pricing, and excellent customer care. Highly satisfied!"</p>
+                <div class="feedback-author">
+                    <div class="author-avatar">PB</div>
+                    <div class="author-info">
+                        <h4>Prakash Bhattarai</h4>
+                        <p>Frequent Traveler</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-card">
+                <div class="feedback-stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback-text">"Excellent experience from start to finish. The team is professional, punctual, and delivers exactly what they promise."</p>
+                <div class="feedback-author">
+                    <div class="author-avatar">NJ</div>
+                    <div class="author-info">
+                        <h4>Neha Joshi</h4>
+                        <p>Import-Export Dealer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-card">
+                <div class="feedback-stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback-text">"Very impressed with their service quality. Affordable rates, safe handling, and timely delivery. Worth every rupee!"</p>
+                <div class="feedback-author">
+                    <div class="author-avatar">AK</div>
+                    <div class="author-info">
+                        <h4>Anuj Katwal</h4>
+                        <p>Factory Manager</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-card">
+                <div class="feedback-stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback-text">"I've used them multiple times now. Consistency in service, friendly staff, and no hidden charges. Highly reliable!"</p>
+                <div class="feedback-author">
+                    <div class="author-avatar">MB</div>
+                    <div class="author-info">
+                        <h4>Meera Bajpayee</h4>
+                        <p>Retail Shop Owner</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-card">
+                <div class="feedback-stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback-text">"Amazing customer support team! They answered all my queries and provided solutions quickly. Truly professional service!"</p>
+                <div class="feedback-author">
+                    <div class="author-avatar">SK</div>
+                    <div class="author-info">
+                        <h4>Sunil Kumar</h4>
+                        <p>Travel Enthusiast</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-card">
+                <div class="feedback-stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback-text">"Booked for my family trip and it was perfect! Safe, comfortable, and the driver was courteous. Will definitely book again!"</p>
+                <div class="feedback-author">
+                    <div class="author-avatar">RP</div>
+                    <div class="author-info">
+                        <h4>Ravi Patel</h4>
+                        <p>Travel Blogger</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-card">
+                <div class="feedback-stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback-text">"Competitive pricing without compromising quality. The whole experience was smooth and hassle-free. Highly recommended!"</p>
+                <div class="feedback-author">
+                    <div class="author-avatar">LC</div>
+                    <div class="author-info">
+                        <h4>Lakshmi Chand</h4>
+                        <p>Warehouse Manager</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-card">
+                <div class="feedback-stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback-text">"Perfect logistics partner for our business needs! Reliable, professional, and always ready to help. Thank you NextGen!"</p>
+                <div class="feedback-author">
+                    <div class="author-avatar">VP</div>
+                    <div class="author-info">
+                        <h4>Vikram Sharma</h4>
+                        <p>Distribution Head</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3><i class="fas fa-truck"></i> NextGen Nepal</h3>
+                    <p style="color: var(--text-dim); margin-bottom: 1rem;">Premium logistics and transport services across Nepal.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://www.facebook.com/diagomahendra" target="_blank" rel="noopener noreferrer" style="width: 40px; height: 40px; background: var(--button); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000000; font-size: 18px;">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <button onclick="openWhatsApp('9765369796')" style="width: 40px; height: 40px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; border: none; cursor: pointer;">
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#routes">Our Routes</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                        <li><a href="#feedback">Feedback</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Passenger Transport</a></li>
+                        <li><a href="#">Cargo Logistics</a></li>
+                        <li><a href="#">Business Travel</a></li>
+                        <li><a href="#">Fleet Rental</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+9779765369796">+977-9765369796</a></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+9779858322369">+977-9858322369</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:mahendraneupanee32@gmail.com">mahendraneupanee32@gmail.com</a></li>
+                        <li><i class="fas fa-map-marker"></i> Surkhet & Nepalgunj</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 NextGen Nepal Logistics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING BUTTONS -->
+    <div class="float-box">
+        <button class="circle-btn" onclick="openWhatsApp('9765369796')" style="background: #25d366;" title="WhatsApp Us">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+        <a href="tel:+9779765369796" class="circle-btn" style="background: var(--button); color: #000000;" title="Call Us">
+            <i class="fas fa-phone"></i>
+        </a>
+        <button class="circle-btn" onclick="scrollToTop()" style="background: #3b82f6;" title="Back to Top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Routes Data - with distance
+        const routesData = {
+            'Surkhet': [
+                { name: 'Kalikot', distance: 95 },
+                { name: 'Jumla', distance: 165 },
+                { name: 'Kathmandu', distance: 385 },
+                { name: 'Pokhara', distance: 280 },
+                { name: 'Mugu', distance: 210 }
+            ],
+            'Nepalgunj': [
+                { name: 'Surkhet', distance: 130 },
+                { name: 'Jumla', distance: 295 },
+                { name: 'Mugu', distance: 340 },
+                { name: 'Mustang', distance: 550 },
+                { name: 'Kathmandu', distance: 520 }
+            ]
+        };
+
+        // SMART PRICING FUNCTION
+        function calculatePrice(distance, serviceType, passengers) {
+            let price = 0;
+
+            if (serviceType === 'Whole Vehicle') {
+                // Vehicle: Min 25000, Max 50000 based on distance
+                // Price per km = 60
+                price = Math.min(50000, Math.max(25000, distance * 60));
+                
+                // Apply 10% discount for 3+ people
+                if (passengers >= 3) {
+                    price = Math.ceil(price * 0.9);
+                }
+            } else if (serviceType === 'Single Seat') {
+                // Single Seat: Min 1500, Max 5000 based on distance
+                // Base price + distance adjustment
+                const baseSeat = 1500;
+                const maxSeat = 5000;
+                const distanceAddOn = (distance / 10) * 30;
+                
+                price = Math.min(maxSeat, baseSeat + distanceAddOn);
+                
+                // Apply 10% discount for 3+ people
+                if (passengers >= 3) {
+                    price = Math.ceil(price * passengers * 0.9);
+                } else {
+                    price = price * passengers;
+                }
+            }
+
+            return Math.ceil(price);
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('light-mode');
+            const label = body.classList.contains('light-mode') ? 'Dark' : 'Light';
+            document.getElementById('themeLabel').textContent = label;
+            localStorage.setItem('theme', body.classList.contains('light-mode') ? 'light' : 'dark');
+        }
+
+        // Load saved theme - DEFAULT to DARK MODE
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('themeLabel').textContent = 'Dark';
+            } else {
+                document.body.classList.remove('light-mode');
+                document.getElementById('themeLabel').textContent = 'Light';
+            }
+        });
+
+        // Update time
+        function updateTime() {
+            const now = new Date();
+            const dateOptions = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+            const dateString = now.toLocaleDateString('en-US', dateOptions);
+            const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            
+            document.getElementById('txtDate').innerText = dateString;
+            document.getElementById('txtTime').innerText = timeString;
+        }
+        
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Set min date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('searchDate').setAttribute('min', today);
+        document.getElementById('bookingDate').setAttribute('min', today);
+
+        // Update destinations
+        function updateDestinations(selectId, location) {
+            const select = document.getElementById(selectId);
+            select.innerHTML = '<option value="">Select Destination</option>';
+            
+            if (routesData[location]) {
+                routesData[location].forEach(route => {
+                    const option = document.createElement('option');
+                    option.value = route.name;
+                    option.textContent = route.name + ' (' + route.distance + ' km)';
+                    select.appendChild(option);
+                });
+            }
+        }
+
+        // Update price dynamically
+        function updatePrice() {
+            const from = document.getElementById('bookingFrom').value;
+            const to = document.getElementById('bookingTo').value;
+            const serviceType = document.getElementById('bookingService').value;
+            const passengers = parseInt(document.getElementById('bookingPassengers').value) || 1;
+
+            if (!from || !to) {
+                document.getElementById('priceBase').textContent = '₨0';
+                document.getElementById('priceDiscount').textContent = '₨0';
+                document.getElementById('priceTotal').textContent = '0';
+                return;
+            }
+
+            const route = routesData[from].find(r => r.name === to);
+            if (!route) return;
+
+            const unitPrice = calculatePrice(route.distance, serviceType, 1);
+            const hasDiscount = passengers >= 3;
+            const discountAmount = hasDiscount ? Math.ceil(unitPrice * 0.1) : 0;
+            const totalPrice = serviceType === 'Whole Vehicle' 
+                ? (hasDiscount ? Math.ceil(unitPrice * 0.9) : unitPrice)
+                : calculatePrice(route.distance, serviceType, passengers);
+
+            document.getElementById('priceBase').textContent = '₨' + unitPrice.toLocaleString();
+            document.getElementById('priceDiscount').textContent = (hasDiscount ? '-' : '') + '₨' + discountAmount.toLocaleString();
+            document.getElementById('priceTotal').textContent = totalPrice.toLocaleString();
+        }
+
+        // Render routes
+        function renderRoutes() {
+            const grid = document.getElementById('routesGrid');
+            grid.innerHTML = '';
+
+            for (let location in routesData) {
+                routesData[location].forEach(route => {
+                    const vehiclePrice = calculatePrice(route.distance, 'Whole Vehicle', 1);
+                    const singlePrice = calculatePrice(route.distance, 'Single Seat', 1);
+                    
+                    const card = document.createElement('div');
+                    card.className = 'route-card';
+                    card.innerHTML = `
+                        <h3>${location} → ${route.name}</h3>
+                        <div style="margin-bottom: 1rem;">
+                            <span style="background: rgba(251, 191, 36, 0.15); color: var(--button); padding: 0.3rem 0.7rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">🚗 ${route.distance} km</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="price-label">Whole Vehicle</span>
+                            <span class="price-value">₨${vehiclePrice.toLocaleString()}</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="price-label">Single Seat</span>
+                            <span class="price-value">₨${singlePrice.toLocaleString()}</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="bookRoute('${location}', '${route.name}')">Book Now</button>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        }
+
+        // Book route
+        function bookRoute(from, to) {
+            document.getElementById('bookingFrom').value = from;
+            updateDestinations('bookingTo', from);
+            setTimeout(() => {
+                document.getElementById('bookingTo').value = to;
+                updatePrice();
+            }, 100);
+            scrollToSection('booking');
+        }
+
+        // Search rides
+        function searchRides() {
+            const from = document.getElementById('searchFrom').value;
+            const to = document.getElementById('searchTo').value;
+
+            if (!from || !to) {
+                showToast('Please select both location and destination', 'error');
+                return;
+            }
+
+            showToast('Rides found! Scroll down to book.', 'success');
+        }
+
+        // Open WhatsApp
+        function openWhatsApp(number) {
+            window.open('https://wa.me/' + number, '_blank');
+        }
+
+        // Send to WhatsApp - WITH CORRECT PRICING
+        function sendToWhatsApp() {
+            const from = document.getElementById('bookingFrom').value;
+            const to = document.getElementById('bookingTo').value;
+            const date = document.getElementById('bookingDate').value;
+            const name = document.getElementById('bookingName').value;
+            const phone = document.getElementById('bookingPhone').value;
+            const email = document.getElementById('bookingEmail').value;
+            const service = document.getElementById('bookingService').value;
+            const passengers = parseInt(document.getElementById('bookingPassengers').value) || 1;
+            const notes = document.getElementById('bookingNotes').value;
+
+            if (!from || !to || !date || !name || !phone) {
+                showToast('Please fill all required fields (*)', 'error');
+                return;
+            }
+
+            // Get route and calculate correct price for number of passengers
+            const route = routesData[from].find(r => r.name === to);
+            const totalPrice = calculatePrice(route.distance, service, passengers);
+
+            const text = `
+*NEXTGEN NEPAL - BOOKING REQUEST*
+
+📍 *From:* ${from}
+📍 *To:* ${to}
+📅 *Date:* ${date}
+🚗 *Service:* ${service}
+👥 *Passengers:* ${passengers}
+💰 *Total Price:* ₨${totalPrice.toLocaleString()}
+${passengers >= 3 ? '🎉 *10% Group Discount Applied!*' : ''}
+
+👤 *Name:* ${name}
+📱 *Phone:* ${phone}
+${email ? '✉️ *Email:* ' + email : ''}
+${notes ? '📝 *Notes:* ' + notes : ''}
+
+Please confirm this booking!
+            `.trim();
+
+            const encodedText = encodeURIComponent(text);
+            const whatsappNumber = '9765369796';
+            const url = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
+
+            window.open(url, '_blank');
+            showToast('Opening WhatsApp...', 'success');
+        }
+
+        // Show toast
+        function showToast(msg, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = `toast active ${type}`;
+            setTimeout(() => toast.classList.remove('active'), 3000);
+        }
+
+        // Scroll functions
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize
+        renderRoutes();
+    </script>
+</body>
+</html>
